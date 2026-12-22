@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Prompt Library</title>
+    <title>Prompt Manager</title>
 
     <style>
         * {
@@ -349,7 +349,7 @@
     <main>
 
         <header>
-            <h1>📝 Prompt Library</h1>
+            <h1>📝 Prompt Manager</h1>
 
             <details class="settings">
                 <summary>⚙ Settings</summary>
@@ -644,8 +644,9 @@
             );
         
             const data = await response.json();
-        console.log('Prompt Library API response:', data);
-        console.log('Selected status:', selectedStatus);
+            
+            console.log('Prompt Manager API response:', data);
+            console.log('Selected status:', selectedStatus);
         
             if (!data.ok) {
               throw new Error(
