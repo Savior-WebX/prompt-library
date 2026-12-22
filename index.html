@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prompt Library</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+          }
+        
+          body {
+            font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            color: #1f2328;
+            background: #f6f7f9;
+            margin: 0;
+          }
+        
+          main {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 20px 16px 60px;
+          }
+        
+          header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+          }
+        
+          h1 {
+            font-size: 22px;
+            margin: 0;
+          }
+        
+          .tabs {
+            display: flex;
+            gap: 6px;
+            margin: 16px 0;
+            border-bottom: 1px solid #d0d7de;
+          }
+        
+          .tabs button {
+            border: 0;
+            background: none;
+            padding: 10px 14px;
+            font: inherit;
+            cursor: pointer;
+            color: #57606a;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -1px;
+          }
+        
+          .tabs button[aria-selected="true"] {
+            color: #0969da;
+            border-color: #0969da;
+            font-weight: 600;
+          }
+        
+          .box,
+          .item {
+            background: #fff;
+            border: 1px solid #d0d7de;
+            border-radius: 8px;
+            padding: 16px;
+          }
+        
+          label {
+            display: block;
+            font-weight: 600;
+            margin: 14px 0 4px;
+            font-size: 14px;
+          }
+        
+          label:first-child {
+            margin-top: 0;
+          }
+        
+          input,
+          textarea,
+          select {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #c5ccd3;
+            border-radius: 6px;
+            font: inherit;
+            background: #fff;
+            color: #1f2328;
+          }
+        
+          select {
+            min-width: 150px;
+            padding: 9px 42px 9px 12px;
+            cursor: pointer;
+        
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        
+            background-color: #fff;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2357606a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 16px;
+          }
+        
+          input:focus,
+          textarea:focus,
+          select:focus {
+            outline: 2px solid #0969da;
+            border-color: #0969da;
+          }
+        
+          textarea {
+            resize: vertical;
+          }
+        
+        details > summary {
+          list-style: none;
+        }
+        
+        details > summary::-webkit-details-marker {
+          display: none;
+        }
+          .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+          }
+        
+          button.primary {
+            background: #0969da;
+            color: #fff;
+            border: 0;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 16px;
+          }
+        
+          button.primary:disabled {
+            opacity: .5;
+            cursor: wait;
+          }
+        
+          button.small {
+            background: #fff;
+            border: 1px solid #c5ccd3;
+            border-radius: 6px;
+            padding: 9px 10px;
+            font: inherit;
+            font-size: 13px;
+            cursor: pointer;
+        color: #1f2328;
+          }
+        
+          .small-link {
+            display: inline-block;
+            padding: 0;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font: inherit;
+            font-size: 13px;
+            color: #0969da;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+          }
+        
+          .msg {
+            margin-top: 12px;
+            font-size: 14px;
+          }
+        
+          .ok {
+            color: #1a7f37;
+          }
+        
+          .err {
+            color: #cf222e;
+          }
+        
+          .hint {
+            color: #57606a;
+            font-size: 13px;
+          }
+        
+          .bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            align-items: center;
+          }
+        
+          .bar input {
+            flex: 1;
+            min-width: 100px;
+          }
+        
+          .bar select {
+            width: auto;
+            max-width: 200px;
+            min-width: 165px;
+            flex-shrink: 0;
+          }
+        
+          .item {
+            margin-bottom: 12px;
+          }
+        
+          .item h3 {
+            margin: 0 0 6px;
+            font-size: 17px;
+            overflow-wrap: anywhere;
+          }
+        
+          .tag {
+            display: inline-block;
+            font-size: 12px;
+            background: #eaeef2;
+            border-radius: 10px;
+            padding: 2px 9px;
+            margin: 0 6px 4px 0;
+            color: #424a53;
+          }
+        
+          .desc {
+            margin: 8px 0 2px;
+            color: #424a53;
+            overflow-wrap: anywhere;
+          }
+        
+          .description-preview {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+          }
+        
+          .description-preview.expanded {
+            display: block;
+            -webkit-line-clamp: unset;
+            overflow: visible;
+          }
+        
+          pre {
+            background: #f6f8fa;
+            border: 1px solid #d8dee4;
+            border-radius: 6px;
+            padding: 10px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            word-wrap: break-word;
+            font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace;
+            margin: 8px 0;
+            max-height: 260px;
+            overflow: auto;
+          }
+        
+          .prompt-preview {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+          }
+        
+          .prompt-preview.expanded {
+            display: block;
+            -webkit-line-clamp: unset;
+            max-height: none;
+            overflow: visible;
+          }
+        
+          .prompt-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+          }
+        
+          .meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            color: #57606a;
+            font-size: 12px;
+          }
+        
+          details.settings {
+            font-size: 14px;
+          }
+        
+          details.settings summary {
+            cursor: pointer;
+            color: #57606a;
+          }
+        
+          #loadingMore {
+            text-align: center;
+            padding: 12px;
+            color: #57606a;
+            font-size: 13px;
+          }
+        
+          [hidden] {
+            display: none !important;
+          }
+        
+          @media(max-width:560px) {
+            .row {
+              grid-template-columns: 1fr;
+            }
+        
+            .bar {
+              flex-wrap: wrap;
+            }
+        
+            .bar input {
+              flex-basis: 100%;
+            }
+        
+            .bar select {
+              flex: 1;
+              max-width: none;
+            }
+        
+            .meta {
+              align-items: flex-start;
+              flex-direction: column;
+            }
+          }
+    </style>
+</head>
+
+<body>
+    <main>
+
+        <header>
+            <h1>📝 Prompt Library</h1>
+
+            <details class="settings">
+                <summary>⚙ Settings</summary>
+
+                <div class="box" style="margin-top:8px">
+                    <label for="key">Access key</label>
+
+                    <input id="key" type="password" autocomplete="off" placeholder="Same key as in Code.gs">
+
+                    <button class="small" id="saveKey" type="button" style="margin-top:8px">Save key</button>
+
+                    <p class="hint" id="keyMsg">
+                        Stored only in this browser.
+                    </p>
+                </div>
+            </details>
+        </header>
+
+
+        <!-- TABS -->
+
+        <div class="tabs" role="tablist">
+            <button role="tab" id="tab-add" aria-selected="true">Add prompt</button>
+
+            <button role="tab" id="tab-all" aria-selected="false">
+                All prompts <span id="count" class="hint">(0)</span>
+            </button>
+        </div>
+
+
+        <!-- ADD PROMPT -->
+
+        <section id="add" class="box">
+
+            <form id="form">
+
+                <label for="title">Title *</label>
+                <input id="title" required maxlength="200">
+
+                <label for="description">Description</label>
+                <textarea id="description" rows="2"></textarea>
+
+                <label for="prompt">Prompt *</label>
+                <textarea id="prompt" rows="10" required></textarea>
+
+                <div class="row">
+
+                    <div>
+                        <label for="status">Status</label>
+                        <input id="status" list="statusList" placeholder="e.g. Draft, Tested, Final">
+                    </div>
+
+                    <div>
+                        <label for="topic">Topic</label>
+                        <input id="topic" list="topicList" placeholder="e.g. Coding, Marketing">
+                    </div>
+
+                </div>
+
+                <datalist id="statusList"></datalist>
+                <datalist id="topicList"></datalist>
+
+                <button class="primary" id="saveBtn" type="submit">
+                    Save to sheet
+                </button>
+
+                <span class="hint">Ctrl/⌘ + Enter</span>
+
+                <p class="msg" id="msg" role="status"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- ALL PROMPTS -->
+
+        <section id="all" hidden>
+
+            <div class="bar">
+
+                <input id="search" type="search" placeholder="Search title, description, prompt, status, topic...">
+
+                <select id="statusFilter">
+                    <option value="">All Statuses</option>
+                </select>
+
+                <button class="small" id="refresh" type="button">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+            <p class="msg" id="listMsg" role="status"></p>
+
+            <div id="list"></div>
+
+            <div id="loadingMore" hidden>
+                Loading more prompts...
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+        'use strict';
+        
+        const API_URL = 'https://script.google.com/macros/s/AKfycbzvUPuOewZIbQbWdTfRyr6IYSFVGY3mD-CnfKYwDPFznfpE0r8tZBRfp76I9yyIDsfOqg/exec';
+        
+        const PAGE_SIZE = 50;
+        
+        const $ = selector => document.querySelector(selector);
+        
+        let rows = [];
+        let currentPage = 1;
+        let hasMore = false;
+        let isLoading = false;
+        let pendingReset = false;
+        let totalCount = 0;
+        let searchTimer = null;
+        let latestStatuses = [];
+        
+        
+        /* HELPERS */
+        
+        const getKey = () => localStorage.getItem('prompt-lib-key') || '';
+        
+        function normalize(value) {
+          return String(value ?? '').trim().toLocaleLowerCase();
+        }
+        
+        function setMsg(element, text, cls = '') {
+          element.textContent = text;
+          element.className = 'msg ' + cls;
+        }
+        
+        function ready() {
+          return API_URL.startsWith('https://script.google.com/');
+        }
+        
+        
+        /* TABS */
+        
+        function show(tab) {
+          $('#add').hidden = tab !== 'add';
+          $('#all').hidden = tab !== 'all';
+        
+          $('#tab-add').setAttribute(
+            'aria-selected',
+            String(tab === 'add')
+          );
+        
+          $('#tab-all').setAttribute(
+            'aria-selected',
+            String(tab === 'all')
+          );
+        
+          history.replaceState(null, '', '#' + tab);
+        }
+        
+        $('#tab-add').onclick = () => show('add');
+        
+        $('#tab-all').onclick = () => {
+          show('all');
+        
+          if (!rows.length) {
+            load(true);
+          }
+        };
+        
+        
+        /* SETTINGS */
+        
+        $('#key').value = getKey();
+        
+        $('#saveKey').onclick = () => {
+          localStorage.setItem(
+            'prompt-lib-key',
+            $('#key').value.trim()
+          );
+        
+          setMsg($('#keyMsg'), 'Saved ✓', 'ok');
+        
+          load(true);
+        };
+        
+        
+        /* CASE-INSENSITIVE STATUS FILTER */
+        
+        function updateStatusFilter(apiStatuses = [], rows = []) {
+          const select = document.getElementById('statusFilter');
+          const selectedValue = select.value;
+        
+          const uniqueStatuses = new Map();
+        
+          // Get statuses returned by the API
+          [...(Array.isArray(apiStatuses) ? apiStatuses : [])].forEach(status => {
+            const value = String(status || '').trim();
+            if (value && !uniqueStatuses.has(value.toLowerCase())) {
+              uniqueStatuses.set(value.toLowerCase(), value);
+            }
+          });
+        
+          // Also collect statuses from loaded prompts
+          [...(Array.isArray(rows) ? rows : [])].forEach(row => {
+            const value = String(row.status || '').trim();
+            if (value && !uniqueStatuses.has(value.toLowerCase())) {
+              uniqueStatuses.set(value.toLowerCase(), value);
+            }
+          });
+        
+          const statuses = [...uniqueStatuses.values()].sort((a, b) =>
+            a.localeCompare(b, undefined, { sensitivity: 'base' })
+          );
+        
+          select.innerHTML = '<option value="">All Statuses</option>';
+        
+          statuses.forEach(status => {
+            const option = document.createElement('option');
+            option.value = status;
+            option.textContent = status;
+            select.appendChild(option);
+          });
+        
+          const matchingOption = [...select.options].find(option =>
+            option.value.toLowerCase() === selectedValue.toLowerCase()
+          );
+        
+          if (matchingOption) {
+            select.value = matchingOption.value;
+          }
+        }
+        
+        /* LOAD PROMPTS */
+        
+        async function load(reset = true) {
+          if (isLoading) {
+            if (reset) pendingReset = true;
+            return false;
+          }
+        
+          if (!ready()) {
+            setMsg($('#listMsg'), 'Check your API_URL.', 'err');
+            return false;
+          }
+        
+          if (!getKey()) {
+            setMsg(
+              $('#listMsg'),
+              'Open Settings and enter your access key.',
+              'err'
+            );
+        
+            return false;
+          }
+        
+          if (reset) {
+            currentPage = 1;
+            hasMore = false;
+            rows = [];
+            totalCount = 0;
+        
+            $('#list').replaceChildren();
+            $('#loadingMore').hidden = true;
+            $('#count').textContent = '(0)';
+          }
+        
+          isLoading = true;
+        
+          if (reset) {
+            setMsg($('#listMsg'), 'Loading prompts...');
+          } else {
+            $('#loadingMore').hidden = false;
+          }
+        
+          const selectedStatus = normalize($('#statusFilter').value);
+        const searchQuery = $('#search').value.trim();
+        
+        const params = new URLSearchParams({
+          key: getKey(),
+          page: String(currentPage),
+          limit: String(PAGE_SIZE),
+          status: selectedStatus,
+          q: searchQuery
+        });
+        
+          try {
+            const response = await fetch(
+              API_URL + '?' + params.toString()
+            );
+        
+            const data = await response.json();
+        console.log('Prompt Library API response:', data);
+        console.log('Selected status:', selectedStatus);
+        
+            if (!data.ok) {
+              throw new Error(
+                data.error || 'Unable to load prompts.'
+              );
+            }
+        
+            const newRows = (data.rows || []).map(r => ({
+              row: r.row,
+              title: String(r.title ?? ''),
+              description: String(r.description ?? ''),
+              prompt: String(r.prompt ?? ''),
+              status: String(r.status ?? ''),
+              topic: String(r.topic ?? ''),
+              created: String(r.created ?? '')
+            }));
+        
+            rows = reset
+              ? newRows
+              : rows.concat(newRows);
+        
+            totalCount = Number.isFinite(Number(data.total))
+              ? Number(data.total)
+              : rows.length;
+        
+            hasMore = Boolean(data.hasMore);
+        
+            updateStatusFilter(data.statuses || [], data.rows || []);
+        
+            $('#count').textContent = '(' + totalCount + ')';
+        
+            render(newRows, reset);
+        
+            currentPage++;
+        
+            setMsg(
+              $('#listMsg'),
+              'Showing ' + rows.length + ' of ' + totalCount +
+              (hasMore ? ' prompts.' : ' prompts. All loaded.')
+            );
+        
+            fillLists();
+        
+            return true;
+        
+          } catch (error) {
+            setMsg(
+              $('#listMsg'),
+              'Could not load: ' + error.message,
+              'err'
+            );
+        
+            return false;
+        
+          } finally {
+            isLoading = false;
+            $('#loadingMore').hidden = true;
+        
+            if (pendingReset) {
+              pendingReset = false;
+              load(true);
+            }
+          }
+        }
+        
+        
+        /* CHECK ACTUAL TEXT OVERFLOW */
+        
+        function addReadMore(element, parent) {
+          requestAnimationFrame(() => {
+            // Do not show Read more if the text fits.
+            if (element.scrollHeight <= element.clientHeight + 2) {
+              return;
+            }
+        
+            const button = document.createElement('button');
+        
+            button.type = 'button';
+            button.className = 'small-link';
+            button.textContent = 'Read more';
+        
+            button.onclick = () => {
+              const expanded = element.classList.toggle('expanded');
+        
+              button.textContent = expanded
+                ? 'Read less'
+                : 'Read more';
+            };
+        
+            parent.prepend(button);
+          });
+        }
+        
+        
+        /* RENDER PROMPTS */
+        
+        function render(items, reset = true) {
+          const list = $('#list');
+        
+          if (reset) {
+            list.replaceChildren();
+          }
+        
+          if (reset && !items.length) {
+            const empty = document.createElement('p');
+        
+            empty.className = 'hint';
+            empty.textContent = 'No prompts found.';
+        
+            list.append(empty);
+            return;
+          }
+        
+          items.forEach(r => {
+            const card = document.createElement('article');
+        
+            card.className = 'item';
+        
+            /* TITLE */
+        
+            const title = document.createElement('h3');
+        
+            title.textContent = r.title;
+        
+            card.append(title);
+        
+        
+            /* OPTIONAL TAGS */
+        
+            const tags = document.createElement('div');
+        
+            [
+              ['Topic', r.topic],
+              ['Status', r.status]
+            ].forEach(([label, value]) => {
+              const cleanValue = String(value ?? '').trim();
+        
+              if (!cleanValue) return;
+        
+              const tag = document.createElement('span');
+        
+              tag.className = 'tag';
+              tag.textContent = label + ': ' + cleanValue;
+        
+              tags.append(tag);
+            });
+        
+            if (tags.children.length) {
+              card.append(tags);
+            }
+        
+        
+            /* DESCRIPTION */
+        
+            if (String(r.description ?? '').trim()) {
+              const descWrap = document.createElement('div');
+        
+              const desc = document.createElement('div');
+        
+              desc.className = 'desc description-preview';
+              desc.textContent = r.description;
+        
+              descWrap.append(desc);
+        
+              card.append(descWrap);
+        
+              addReadMore(desc, descWrap);
+            }
+        
+        
+            /* PROMPT */
+        
+            const prompt = document.createElement('pre');
+        
+            prompt.className = 'prompt-preview';
+            prompt.textContent = String(r.prompt ?? '');
+        
+            card.append(prompt);
+        
+        
+            /* META */
+        
+            const meta = document.createElement('div');
+        
+            meta.className = 'meta';
+        
+            const date = document.createElement('span');
+        
+            const parsedDate = r.created
+              ? new Date(r.created)
+              : null;
+        
+            date.textContent = parsedDate && !isNaN(parsedDate)
+              ? 'Added ' + parsedDate.toLocaleString()
+              : '';
+        
+        
+            /* ACTIONS */
+        
+            const actions = document.createElement('div');
+        
+            actions.className = 'prompt-actions';
+        
+            const copyButton = document.createElement('button');
+        
+            copyButton.type = 'button';
+            copyButton.className = 'small';
+            copyButton.textContent = 'Copy prompt';
+        
+            copyButton.onclick = () => {
+              copyText(r.prompt || '', copyButton);
+            };
+        
+            actions.append(copyButton);
+        
+            meta.append(date, actions);
+        
+            card.append(meta);
+        
+            list.append(card);
+        
+            // Only display if prompt exceeds three lines.
+            addReadMore(prompt, actions);
+          });
+        }
+        
+        
+        /* INFINITE SCROLL */
+        
+        window.addEventListener('scroll', () => {
+          if (
+            !$('#all').hidden &&
+            hasMore &&
+            !isLoading &&
+            window.innerHeight + window.scrollY >=
+              document.documentElement.scrollHeight - 500
+          ) {
+            load(false);
+          }
+        });
+        
+        
+        /* SEARCH */
+        
+        $('#search').addEventListener('input', () => {
+          clearTimeout(searchTimer);
+        
+          searchTimer = setTimeout(() => {
+            load(true);
+          }, 350);
+        });
+        
+        
+        /* STATUS FILTER */
+        
+        $('#statusFilter').addEventListener('change', function() {
+          currentPage = 1;
+          hasMore = false;
+        
+          console.log('Status selected:', this.value);
+        
+          load(true);
+        });
+        
+        
+        /* REFRESH */
+        
+        $('#refresh').onclick = () => load(true);
+        
+        
+        /* COPY PROMPT */
+        
+        async function copyText(text, button) {
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(text);
+            } else {
+              throw new Error('Clipboard API unavailable');
+            }
+        
+            button.textContent = 'Copied ✓';
+        
+          } catch (error) {
+            const temp = document.createElement('textarea');
+        
+            temp.value = text;
+        
+            document.body.append(temp);
+        
+            temp.select();
+        
+            try {
+              document.execCommand('copy');
+              button.textContent = 'Copied ✓';
+            } catch (err) {
+              button.textContent = 'Copy failed';
+            }
+        
+            temp.remove();
+          }
+        
+          setTimeout(() => {
+            button.textContent = 'Copy prompt';
+          }, 1500);
+        }
+        
+        
+        /* AUTOCOMPLETE */
+        
+        function fillLists() {
+          function uniqueValues(key) {
+            const values = new Map();
+        
+            rows.forEach(row => {
+              const displayValue = String(row[key] ?? '').trim();
+        
+              if (!displayValue) return;
+        
+              const normalizedValue = normalize(displayValue);
+        
+              if (!values.has(normalizedValue)) {
+                values.set(normalizedValue, displayValue);
+              }
+            });
+        
+            return Array.from(values.values()).sort(
+              (a, b) => a.localeCompare(b, undefined, {
+                sensitivity: 'base'
+              })
+            );
+          }
+        
+          $('#statusList').replaceChildren();
+          $('#topicList').replaceChildren();
+        
+          uniqueValues('status').forEach(value => {
+            $('#statusList').append(new Option(value));
+          });
+        
+          uniqueValues('topic').forEach(value => {
+            $('#topicList').append(new Option(value));
+          });
+        }
+        
+        
+        /* SAVE PROMPT */
+        
+        $('#form').addEventListener('submit', async event => {
+          event.preventDefault();
+        
+          const message = $('#msg');
+        
+          if (!getKey()) {
+            setMsg(
+              message,
+              'Enter your access key in Settings first.',
+              'err'
+            );
+        
+            return;
+          }
+        
+          const payload = {
+            key: getKey(),
+            title: $('#title').value.trim(),
+            description: $('#description').value.trim() || '',
+            prompt: $('#prompt').value.trim(),
+            status: $('#status').value.trim() || '',
+            topic: $('#topic').value.trim() || ''
+          };
+        
+          if (!payload.title || !payload.prompt) {
+            setMsg(
+              message,
+              'Title and prompt are required.',
+              'err'
+            );
+        
+            return;
+          }
+        
+          $('#saveBtn').disabled = true;
+        
+          setMsg(message, 'Saving...');
+        
+          try {
+            await fetch(API_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: {
+                'Content-Type': 'text/plain;charset=utf-8'
+              },
+              body: JSON.stringify(payload)
+            });
+        
+            await new Promise(resolve => setTimeout(resolve, 800));
+        
+            $('#search').value = '';
+            $('#statusFilter').value = '';
+        
+            const loaded = await load(true);
+        
+            const saved = loaded && rows.some(r =>
+              r.title === payload.title &&
+              r.prompt === payload.prompt
+            );
+        
+            if (saved) {
+              setMsg(message, 'Saved successfully ✓', 'ok');
+        
+              $('#form').reset();
+        
+              updateStatusFilter(latestStatuses);
+        
+            } else {
+              setMsg(
+                message,
+                'The save was sent, but the new entry could not be confirmed. Check the sheet and access key.',
+                'err'
+              );
+            }
+        
+          } catch (error) {
+            setMsg(
+              message,
+              'Could not save: ' + error.message,
+              'err'
+            );
+        
+          } finally {
+            $('#saveBtn').disabled = false;
+          }
+        });
+        
+        
+        /* CTRL / CMD + ENTER */
+        
+        $('#form').addEventListener('keydown', event => {
+          if (
+            event.key === 'Enter' &&
+            (event.ctrlKey || event.metaKey)
+          ) {
+            $('#form').requestSubmit();
+          }
+        });
+        
+        
+        /* START */
+        
+        show(
+          location.hash === '#all'
+            ? 'all'
+            : 'add'
+        );
+        
+        if (getKey()) {
+          load(true);
+        }
+    </script>
+
+</body>
+</html>
